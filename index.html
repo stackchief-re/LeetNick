@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Леет-ник — генератор смешных ников</title>
+  <meta name="description" content="Пиши ник по-русски — получай леет-версию из латиницы и цифр по фиксированной таблице замен.">
+  <meta name="theme-color" content="#0a0a0e">
+  <meta property="og:title" content="Леет-ник — генератор смешных ников">
+  <meta property="og:description" content="Пиши по-русски — получай нечитаемый ник из латиницы и цифр.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d6ff3f'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='38' font-weight='bold' text-anchor='middle' fill='%230a0a0e'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bg" class="bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="Леет-ник — на главную">
+        <span class="logo-mark">Л</span>
+        <span class="logo-text">леет<span class="logo-dot">.</span>ник</span>
+      </a>
+      <nav class="nav" aria-label="Разделы">
+        <a id="favoritesLink" href="#favorites">Избранное <span id="favCount" class="nav-count" hidden>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap app-wrap">
+      <section id="converter" class="converter" aria-labelledby="converterTitle">
+        <div class="converter-inner">
+          <h1 id="converterTitle">Твой ник, но <span class="accent">нечитаемый</span></h1>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="ruInput">Ник по-русски</label>
+              <span id="counter" class="counter">0 / 48</span>
+            </div>
+            <div class="input-row">
+              <input
+                id="ruInput"
+                type="text"
+                maxlength="48"
+                placeholder="дрочу и хохочу"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="done"
+              >
+              <button id="randomBtn" class="icon-btn" type="button" title="Случайная фраза" aria-label="Вставить случайную фразу">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.15" fill="currentColor" stroke="none"></circle>
+                  <circle cx="15.5" cy="8.5" r="1.15" fill="currentColor" stroke="none"></circle>
+                  <circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"></circle>
+                  <circle cx="8.5" cy="15.5" r="1.15" fill="currentColor" stroke="none"></circle>
+                  <circle cx="15.5" cy="15.5" r="1.15" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <output id="leetOut" class="leet is-empty" for="ruInput" aria-live="polite">твой ник</output>
+
+          <div class="actions">
+            <button id="copyBtn" class="btn primary" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+              </svg>
+              <span id="copyLabel">Скопировать</span>
+            </button>
+            <button id="saveBtn" class="btn ghost" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20s-7-4.35-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.65 12 20 12 20Z"></path>
+              </svg>
+              <span id="saveLabel">Сохранить</span>
+            </button>
+          </div>
+
+          <p class="hint">Esc — очистить · <span class="nowrap">пробелы станут&nbsp;<code>_</code></span></p>
+        </div>
+      </section>
+
+      <aside id="favorites" class="favorites-panel" aria-labelledby="favoritesTitle">
+        <button id="favClose" class="fav-close" type="button" aria-label="Закрыть избранное">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+        <div class="panel-head">
+          <h2 id="favoritesTitle">Избранное</h2>
+          <p>Сохраняй удачные варианты — они останутся в этом браузере.</p>
+        </div>
+        <div id="favList" class="fav-list" aria-live="polite"></div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="favBackdrop" class="fav-backdrop" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Для конвертера нужен JavaScript. Включи его — и ник станет нечитаемым.</div>
+  </noscript>
+
+  <script src="background.js" type="module"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
